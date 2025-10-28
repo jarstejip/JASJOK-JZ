@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JZ JASJOk — Joki Free Fire</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#ff6b6b; --muted:#9aa4b2; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --glass-2: rgba(255,255,255,0.02);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:linear-gradient(180deg,#071021 0%, #071824 60%); color:#e6eef6; -webkit-font-smoothing:antialiased}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 32px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff9a6b);display:grid;place-items:center;font-weight:800;color:#072032}
+    .title{font-size:18px;line-height:1}
+    .subtitle{font-size:12px;color:var(--muted)}
+    nav a{color:var(--muted);margin-left:14px;text-decoration:none}
+
+    .hero{padding:36px 32px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,var(--glass),transparent);padding:28px;border-radius:18px;box-shadow:0 6px 20px rgba(2,6,23,0.6);backdrop-filter: blur(6px)}
+    h1{margin:0;font-size:34px}
+    p.lead{color:var(--muted);margin-top:10px}
+
+    .features{display:flex;gap:12px;margin-top:18px}
+    .feature{background:var(--card);padding:12px;border-radius:12px;flex:1}
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:#072032;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Product list */
+    .shop{padding:18px 32px 40px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .product{background:var(--glass-2);padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);transition:transform .18s}
+    .product:hover{transform:translateY(-6px)}
+    .prod-head{display:flex;align-items:center;gap:12px}
+    .badge{background:rgba(255,255,255,0.03);padding:8px;border-radius:10px;font-weight:700}
+    .price{font-weight:800}
+
+    /* Floating cart */
+    .cart-btn{position:fixed;right:22px;bottom:22px;background:linear-gradient(180deg,#ff8a6b,#ff5b6b);border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(255,90,90,0.18);cursor:pointer}
+    .cart-count{background:#072032;color:var(--accent);padding:4px 8px;border-radius:12px;margin-left:8px;font-weight:700}
+
+    footer{padding:28px 32px;color:var(--muted)}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(0deg, rgba(2,6,23,0.7), rgba(2,6,23,0.7));}
+    .modal.open{display:flex}
+    .card-modal{width:420px;background:linear-gradient(180deg,#081426, #071728);border-radius:16px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
+
+    .qris{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+    .qrcode{width:120px;height:120px;background:linear-gradient(180deg,#fff,#eee);border-radius:8px;display:grid;place-items:center;color:#072032;font-weight:900}
+
+    /* responsive */
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}.card-modal{width:92%}}
+
+    /* small interaction */
+    .pulse{animation:pulse 2s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">JZ</div>
+      <div>
+        <div class="title">JZ JASJOk</div>
+        <div class="subtitle">Jasjok jago</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#services">Layanan</a>
+      <a href="#shop">Toko</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <h1>isian ft fiks win?<span style="color:var(--accent)">JZ JASJOk solusinya</span></h1>
+      <p class="lead">Pilih paket joki Free Fire, bayar lewat QRIS (Rupiah), dan pantau progressnya secara real-time. Aman, terpercaya, dan friendly.</p>
+
+      <div class="features">
+        <div class="feature">
+          <strong>Pro Player</strong>
+          <div class="muted">Tim profesional dengan rekam jejak</div>
+        </div>
+        <div class="feature">
+          <strong>Tracking</strong>
+          <div class="muted">Laporan setiap sesi melalui chat</div>
+        </div>
+        <div class="feature">
+          <strong>Garansi</strong>
+          <div class="muted">Jika tidak naik, perbaikan gratis</div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <button class="btn" id="open-shop">Lihat Paket</button>
+        <button class="btn ghost" id="howit">Cara Bayar (QRIS)</button>
+      </div>
+    </div>
+
+    <div class="hero-card pulse">
+      <p class="lead">Isi detail akun, pilih paket, bayar via QRIS. Contoh nominal otomatis ke Rupiah.</p>
+      <div style="margin-top:12px">
+        <label style="font-size:13px;color:var(--muted)">id ff</label>
+        <input id="accName" placeholder="Contoh: 182928373" style="width:100%;padding:10px;border-radius:10px;border:none;margin-top:8px;background:rgba(255,255,255,0.02);color:inherit">
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <select id="paketSelect" style="flex:1;padding:10px;border-radius:10px;border:none;background:rgba(255,255,255,0.02)">
+          <option value="1500">isian 2-3k RP1.500</option>
+          <option value="2000">ft 5k RP2.000</option>
+          <option value="25000">laga mj RP25.000</option>
+          <option value="5000">laga cc RP5.000</option>
+        </select>
+        <button class="btn" id="addCart">Tambah</button>
+      </div>
+      <div style="margin-top:10px;color:var(--muted);font-size:13px">Total: <span id="previewTotal">Rp0</span></div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop">
+    <h2 style="margin:0 0 12px 0">Toko — Paket Populer</h2>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <div class="cart-btn" id="cartBtn">Keranjang <span class="cart-count" id="cartCount">0</span></div>
+
+  <footer id="contact">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <strong>JZ JASJOk</strong>
+        <div class="muted"> Hubungi: +62 823-3803-0891</div>
+        <div class="muted"> Tiktok : jzneverd1e</div>
+      </div>
+      <div style="text-align:right">
+        <div class="muted">Metode Pembayaran: QRIS (Rupiah)</div>
+        <div style="margin-top:8px">© <span id="year"></span> JZ JASJOk</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal untuk checkout / QRIS -->
+  <div class="modal" id="modal">
+    <div class="card-modal">
+      <h3>Checkout — Metode QRIS</h3>
+      <div class="qris" style="margin-top:12px">
+        <div class="qrcode" id="qrcode">QRIS</div>
+        <div>
+          <div style="font-weight:700" id="payAmount">Rp0</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Scan QR untuk membayar. Setelah bayar, unggah bukti atau kirim ke admin.</div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <img src="qr jz.jpg" width="300px" height="300px">
+            <button class="btn" id="copyAmount">Salin Nominal</button>
+            <button class="btn ghost" id="closeModal">Tutup</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label class="muted">Catatan</label>
+        <textarea id="note" placeholder="Contoh: Request main agresif, gunakan hero X" style="width:100%;padding:10px;border-radius:10px;border:none;margin-top:6px;background:rgba(255,255,255,0.02);color:inherit"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small app state
+    const productsData = [
+      {id:1,name:'2-3k isian',price:1500,desc:'Jamin gacor'},
+      {id:2,name:'ft 5k',price:2000,desc:'Jamin gacor'},
+      {id:3,name:'laga mj',price:25000,desc:'Jamin gacor'},
+      {id:4,name:'laga cc',price:5000,desc:'Jamin gacor'}
+    ];
+
+    const formatter = new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR'});
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // render products
+    const productsEl = document.getElementById('products');
+    function renderProducts(){
+      productsEl.innerHTML = productsData.map(p=>`
+        <div class="product">
+          <div class="prod-head">
+            <div class="badge">${p.name.split('—')[0].trim()}</div>
+            <div style="margin-left:auto" class="price">${formatter.format(p.price)}</div>
+          </div>
+          <p style="margin:10px 0;color:var(--muted)">${p.desc}</p>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="addToCart(${p.id})">Pesan</button>
+            <button class="btn ghost" onclick="quickBuy(${p.id})">Beli Cepat</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderProducts();
+
+    // cart
+    let cart = [];
+    function addToCart(id){
+      const p = productsData.find(x=>x.id===id);
+      cart.push({...p,qty:1});
+      updateCartUI();
+      alert('Ditambahkan ke keranjang: '+p.name);
+    }
+    function quickBuy(id){
+      cart = [];
+      const p = productsData.find(x=>x.id===id);
+      cart.push({...p,qty:1});
+      openCheckout();
+    }
+    function updateCartUI(){
+      document.getElementById('cartCount').innerText = cart.length;
+      const total = cart.reduce((s,i)=>s + i.price * (i.qty||1),0);
+      document.getElementById('previewTotal').innerText = formatter.format(total);
+    }
+
+    document.getElementById('addCart').addEventListener('click', ()=>{
+      const val = Number(document.getElementById('paketSelect').value);
+      const acc = document.getElementById('accName').value.trim() || 'Anon';
+      const p = productsData.find(x=>x.price===val);
+      if(!p) return alert('Paket tidak ditemukan');
+      cart.push({...p,qty:1,account:acc});
+      updateCartUI();
+      document.getElementById('accName').value = '';
+    });
+
+    document.getElementById('cartBtn').addEventListener('click', ()=>{
+      if(cart.length===0) return alert('Keranjang kosong. Tambah paket dulu.');
+      openCheckout();
+    });
+
+    function openCheckout(){
+      const modal = document.getElementById('modal');
+      const total = cart.reduce((s,i)=>s + i.price * (i.qty||1),0);
+      document.getElementById('payAmount').innerText = formatter.format(total);
+      // set qrcode placeholder (SVG) with amount encoded as text
+      const qr = generateQRPlaceholder(total);
+      document.getElementById('qrcode').innerHTML = qr;
+      modal.classList.add('open');
+    }
+
+    document.getElementById('closeModal').addEventListener('click', ()=>{
+      document.getElementById('modal').classList.remove('open');
+    });
+
+    document.getElementById('howit').addEventListener('click', ()=>{
+      alert('Bayar lewat QRIS menggunakan aplikasi bank atau e-wallet. Scan QR yang muncul di layar dan transfer sesuai nominal (Rupiah).')
+    });
+
+    function generateQRPlaceholder(amount){
+      const formatted = formatter.format(amount);
+      // simple SVG placeholder that resembles a QR block and shows the amount
+      return `
+        <svg width="110" height="110" xmlns="http://www.w3.org/2000/svg">
+          <rect width="110" height="110" fill="#fff" rx="8"/>
+          <g transform="translate(8,8)">
+            <rect width="20" height="20" fill="#072032"/>
+            <rect x="32" width="20" height="20" fill="#072032"/>
+            <rect x="32" y="32" width="20" height="20" fill="#072032"/>
+            <rect x="64" y="8" width="12" height="12" fill="#072032"/>
+            <rect x="8" y="64" width="8" height="8" fill="#072032"/>
+            <text x="0" y="98" font-size="10" fill="#072032">QRIS • {${formatted}}</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    document.getElementById('copyAmount').addEventListener('click', ()=>{
+      const txt = document.getElementById('payAmount').innerText;
+      navigator.clipboard.writeText(txt).then(()=>{
+        alert('Nominal disalin: '+txt + '\nSilakan scan QR dan lakukan pembayaran.');
+      }).catch(()=>alert('Tidak bisa menyalin; silakan salin manual.'));
+    });
+
+    // allow uploading real QR image (simulate admin sending qris)
+    // Extras: open shop on button
+    document.getElementById('open-shop').addEventListener('click', ()=>{
+      const el = document.getElementById('shop');
+      el.scrollIntoView({behavior:'smooth'});
+    });
+
+    // initial values
+    updateCartUI();
+
+    // small UX: if user closes modal, we keep cart; they can reopen
+  </script>
+</body>
+</html>
